@@ -11,7 +11,7 @@ export default function App() {
     <div className="app">
       <header className="header">
         <h1>🚀 DevSparks Networking Copilot</h1>
-        <p>AI-powered networking for DevSparks 2026</p>
+        <p>AI-powered networking for DevSparks 2026 • Pune Edition</p>
       </header>
 
       <nav className="nav">

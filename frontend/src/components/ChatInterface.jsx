@@ -54,11 +54,13 @@ export default function ChatInterface({ profile }) {
       <div className="chat-messages">
         {messages.length === 0 && (
           <div className="chat-welcome">
-            <p>👋 Hi! I'm your networking copilot. Ask me:</p>
+            <p>👋 Hi! I'm your AI networking copilot for DevSparks 2026.</p>
+            <p>Ask me anything about speakers, sessions, or networking opportunities!</p>
             <ul>
               <li>"Who should I connect with if I work on AI infrastructure?"</li>
-              <li>"Which session matches my interest in agentic AI?"</li>
-              <li>"Generate a conversation starter for meeting Sarah Chen"</li>
+              <li>"Which sessions match my interest in multi-agent systems?"</li>
+              <li>"Generate a conversation starter for meeting Anannya Roy"</li>
+              <li>"Who should I meet if I'm interested in healthcare AI?"</li>
             </ul>
           </div>
         )}

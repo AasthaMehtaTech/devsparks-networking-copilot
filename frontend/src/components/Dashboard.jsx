@@ -37,6 +37,7 @@ export default function Dashboard({ profile }) {
   return (
     <div className="dashboard">
       <h2>Your Networking Dashboard</h2>
+      <p className="dashboard-subtitle">Personalized recommendations based on your profile</p>
 
       <section className="card">
         <h3>👥 People You Should Meet</h3>
@@ -46,17 +47,18 @@ export default function Dashboard({ profile }) {
               <div key={person.id} className="person-card">
                 <h4>{person.name}</h4>
                 <p className="role">{person.role} at {person.company}</p>
+                <p className="bio">{person.bio}</p>
                 <div className="tags">
                   {person.skills?.slice(0, 3).map(skill => (
                     <span key={skill} className="tag">{skill}</span>
                   ))}
                 </div>
-                <p className="match-score">Match: {person.score} points</p>
+                <p className="match-score">Match Score: {person.score} points</p>
               </div>
             ))}
           </div>
         ) : (
-          <p>No recommendations yet</p>
+          <p>No recommendations yet. Complete your profile to get started!</p>
         )}
       </section>
 
@@ -67,8 +69,9 @@ export default function Dashboard({ profile }) {
             {recommendations.sessions.map(session => (
               <div key={session.id} className="session-card">
                 <h4>{session.title}</h4>
-                <p className="speaker">by {session.speaker}</p>
-                <p className="time">⏰ {session.time}</p>
+                <p className="speaker">🎤 {session.speaker}</p>
+                <p className="time">⏰ {session.time} • {session.track}</p>
+                <p className="description">{session.description}</p>
                 <div className="tags">
                   {session.topics?.map(topic => (
                     <span key={topic} className="tag">{topic}</span>
@@ -78,7 +81,7 @@ export default function Dashboard({ profile }) {
             ))}
           </div>
         ) : (
-          <p>No session recommendations yet</p>
+          <p>No session recommendations yet. Complete your profile to get started!</p>
         )}
       </section>
 

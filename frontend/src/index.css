@@ -386,3 +386,117 @@ body {
     min-height: 44px; /* iOS recommended touch target */
   }
 }
+
+
+/* Dashboard improvements */
+.dashboard-subtitle {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.bio {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.description {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.role {
+  color: #667eea;
+  font-weight: 500;
+  margin: 4px 0;
+}
+
+.speaker {
+  color: #555;
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+.time {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+.match-score {
+  color: #667eea;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+/* Loading state */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #667eea;
+}
+
+.loading::after {
+  content: '...';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60%, 100% { content: '...'; }
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.empty-state::before {
+  content: '📋';
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+/* Profile form improvements */
+.profile-setup h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Smooth transitions */
+.person-card, .session-card, .chat-person-card, .chat-session-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.person-card:hover, .session-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Better scrollbar */
+.chat-messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #5568d3;
+}

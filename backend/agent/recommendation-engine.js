@@ -1,4 +1,4 @@
-import { attendees, sessions } from '../data/seed-data.js';
+import { attendees, sessions, allAttendees } from '../data/seed-data.js';
 
 export class RecommendationEngine {
   async generate(profile, history) {
@@ -16,7 +16,7 @@ export class RecommendationEngine {
     const userSkills = new Set(profile.skills || []);
     const userInterests = new Set(profile.interests || []);
     
-    return attendees
+    return allAttendees
       .map(person => ({
         ...person,
         score: this.calculatePersonScore(person, userSkills, userInterests, criteria)

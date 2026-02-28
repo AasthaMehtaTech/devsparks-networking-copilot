@@ -195,3 +195,161 @@ export const sessions = [
     description: 'GCCs in India are becoming global decision nodes, enabling AI and tech adoption as enterprise growth engines'
   }
 ];
+
+
+// Mock attendees - regular developers attending DevSparks 2026
+export const mockAttendees = [
+  {
+    id: 'mock_001',
+    name: 'Priya Sharma',
+    role: 'Full Stack Developer',
+    company: 'TCS',
+    skills: ['React', 'Node.js', 'MongoDB', 'AWS'],
+    interests: ['Agentic AI', 'Web Development', 'Cloud Native'],
+    expertise: 'Full Stack Development',
+    bio: 'Building modern web applications and exploring AI integration'
+  },
+  {
+    id: 'mock_002',
+    name: 'Rahul Verma',
+    role: 'Backend Engineer',
+    company: 'Infosys',
+    skills: ['Java', 'Spring Boot', 'Microservices', 'Kubernetes'],
+    interests: ['Microservices', 'Cloud Architecture', 'AI Integration'],
+    expertise: 'Backend Architecture',
+    bio: 'Designing scalable backend systems for enterprise applications'
+  },
+  {
+    id: 'mock_003',
+    name: 'Sneha Patel',
+    role: 'ML Engineer',
+    company: 'Wipro',
+    skills: ['Python', 'TensorFlow', 'AWS SageMaker', 'Data Science'],
+    interests: ['Machine Learning', 'Agentic AI', 'MLOps'],
+    expertise: 'Machine Learning',
+    bio: 'Deploying ML models in production and exploring agentic AI'
+  },
+  {
+    id: 'mock_004',
+    name: 'Amit Kumar',
+    role: 'DevOps Engineer',
+    company: 'Tech Mahindra',
+    skills: ['Docker', 'Kubernetes', 'CI/CD', 'AWS'],
+    interests: ['DevOps', 'Cloud Infrastructure', 'Automation'],
+    expertise: 'DevOps',
+    bio: 'Automating infrastructure and deployment pipelines'
+  },
+  {
+    id: 'mock_005',
+    name: 'Anjali Desai',
+    role: 'Frontend Developer',
+    company: 'Persistent Systems',
+    skills: ['React', 'TypeScript', 'Next.js', 'UI/UX'],
+    interests: ['Frontend Development', 'AI Tools', 'User Experience'],
+    expertise: 'Frontend Development',
+    bio: 'Creating beautiful user interfaces with modern frameworks'
+  },
+  {
+    id: 'mock_006',
+    name: 'Vikram Singh',
+    role: 'Data Engineer',
+    company: 'Cognizant',
+    skills: ['Python', 'Spark', 'Airflow', 'Data Pipelines'],
+    interests: ['Data Engineering', 'Big Data', 'AI Infrastructure'],
+    expertise: 'Data Engineering',
+    bio: 'Building data pipelines for AI and analytics workloads'
+  },
+  {
+    id: 'mock_007',
+    name: 'Neha Gupta',
+    role: 'Product Manager',
+    company: 'Flipkart',
+    skills: ['Product Strategy', 'Agile', 'User Research', 'AI Products'],
+    interests: ['Product Development', 'AI Integration', 'User Experience'],
+    expertise: 'Product Management',
+    bio: 'Building AI-powered products for e-commerce'
+  },
+  {
+    id: 'mock_008',
+    name: 'Karthik Reddy',
+    role: 'Cloud Architect',
+    company: 'HCL Technologies',
+    skills: ['AWS', 'Azure', 'Cloud Architecture', 'Terraform'],
+    interests: ['Cloud Native', 'Serverless', 'Multi-Cloud'],
+    expertise: 'Cloud Architecture',
+    bio: 'Designing cloud solutions for enterprise clients'
+  },
+  {
+    id: 'mock_009',
+    name: 'Divya Iyer',
+    role: 'AI Research Engineer',
+    company: 'IIT Bombay',
+    skills: ['Python', 'PyTorch', 'NLP', 'Research'],
+    interests: ['AI Research', 'Agentic AI', 'LLMs'],
+    expertise: 'AI Research',
+    bio: 'Researching agentic AI and natural language processing'
+  },
+  {
+    id: 'mock_010',
+    name: 'Rohan Mehta',
+    role: 'Security Engineer',
+    company: 'Accenture',
+    skills: ['Cybersecurity', 'AWS Security', 'Penetration Testing', 'DevSecOps'],
+    interests: ['Security', 'AI Security', 'Cloud Security'],
+    expertise: 'Cybersecurity',
+    bio: 'Securing cloud infrastructure and AI applications'
+  },
+  {
+    id: 'mock_011',
+    name: 'Pooja Nair',
+    role: 'Mobile Developer',
+    company: 'Zomato',
+    skills: ['React Native', 'iOS', 'Android', 'Mobile Architecture'],
+    interests: ['Mobile Development', 'AI on Mobile', 'User Experience'],
+    expertise: 'Mobile Development',
+    bio: 'Building cross-platform mobile apps with AI features'
+  },
+  {
+    id: 'mock_012',
+    name: 'Sanjay Joshi',
+    role: 'Solutions Architect',
+    company: 'IBM',
+    skills: ['Enterprise Architecture', 'AWS', 'Microservices', 'AI Solutions'],
+    interests: ['Enterprise AI', 'Architecture Patterns', 'Cloud Migration'],
+    expertise: 'Solutions Architecture',
+    bio: 'Architecting enterprise AI solutions for large organizations'
+  },
+  {
+    id: 'mock_013',
+    name: 'Meera Krishnan',
+    role: 'QA Engineer',
+    company: 'Oracle',
+    skills: ['Test Automation', 'Selenium', 'CI/CD', 'Quality Assurance'],
+    interests: ['Test Automation', 'AI Testing', 'DevOps'],
+    expertise: 'Quality Assurance',
+    bio: 'Automating testing for AI-powered applications'
+  },
+  {
+    id: 'mock_014',
+    name: 'Arjun Rao',
+    role: 'Startup Founder',
+    company: 'AI Startup',
+    skills: ['Entrepreneurship', 'AI Products', 'Python', 'AWS'],
+    interests: ['Agentic AI', 'Startups', 'Product Development'],
+    expertise: 'Entrepreneurship',
+    bio: 'Building an AI-powered SaaS product for developers'
+  },
+  {
+    id: 'mock_015',
+    name: 'Lakshmi Menon',
+    role: 'Technical Writer',
+    company: 'Microsoft',
+    skills: ['Technical Writing', 'Documentation', 'Developer Experience', 'AI Tools'],
+    interests: ['Developer Tools', 'AI Documentation', 'Content Strategy'],
+    expertise: 'Technical Writing',
+    bio: 'Creating documentation for AI and cloud services'
+  }
+];
+
+// Combine speakers and mock attendees for recommendations
+export const allAttendees = [...attendees, ...mockAttendees];
