@@ -599,6 +599,20 @@ input:focus, button:focus {
   border-color: #667eea;
 }
 
+.btn-social:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f0f0f0;
+  color: #999;
+}
+
+.btn-social:disabled:hover {
+  transform: none;
+  box-shadow: none;
+  background: #f0f0f0;
+  color: #999;
+}
+
 .btn-social span {
   font-size: 1rem;
 }

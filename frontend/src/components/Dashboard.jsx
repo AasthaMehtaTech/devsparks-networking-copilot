@@ -3,10 +3,12 @@ import { useState, useEffect } from 'react';
 export default function Dashboard({ profile }) {
   const [recommendations, setRecommendations] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [connections, setConnections] = useState(new Set());
 
   useEffect(() => {
     if (profile?.id) {
       loadRecommendations();
+      loadConnections();
     }
   }, [profile]);
 
@@ -24,6 +26,53 @@ export default function Dashboard({ profile }) {
       console.error('Failed to load recommendations:', error);
     }
     setLoading(false);
+  };
+
+  const loadConnections = async () => {
+    try {
+      const response = await fetch(`/api/networking/history/${profile.id}`);
+      const data = await response.json();
+      const connectedIds = new Set(data.connections?.map(c => c.connectionId) || []);
+      setConnections(connectedIds);
+    } catch (error) {
+      console.error('Failed to load connections:', error);
+    }
+  };
+
+  const handleConnect = async (person) => {
+    try {
+      await fetch('/api/networking/connection', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: profile.id,
+          connectionId: person.id,
+          context: {
+            name: person.name,
+            company: person.company,
+            matchScore: person.score
+          }
+        })
+      });
+      setConnections(new Set([...connections, person.id]));
+      alert(`Connection request sent to ${person.name}! 🎉`);
+    } catch (error) {
+      console.error('Failed to connect:', error);
+    }
+  };
+
+  const handleLinkedIn = (person) => {
+    // In a real app, this would open LinkedIn profile or generate message
+    const message = `Hi ${person.name.split(' ')[0]},\n\nI came across your profile at DevSparks 2026 and was impressed by your work in ${person.expertise}. I'm particularly interested in ${person.interests?.[0] || 'your field'} and would love to connect and exchange ideas.\n\nLooking forward to connecting!\n\nBest regards`;
+    
+    navigator.clipboard.writeText(message);
+    alert(`LinkedIn message copied to clipboard! 📋\n\nPaste this when connecting with ${person.name} on LinkedIn.`);
+  };
+
+  const handleGitHub = (person) => {
+    // In a real app, this would search GitHub or open profile
+    const searchQuery = `${person.name} ${person.company}`.replace(/\s+/g, '+');
+    window.open(`https://github.com/search?q=${searchQuery}&type=users`, '_blank');
   };
 
   if (!profile) {
@@ -58,15 +107,31 @@ export default function Dashboard({ profile }) {
                   ))}
                 </div>
                 <p className="match-score">Match Score: {person.score} points</p>
+                {connections.has(person.id) && (
+                  <span className="connection-badge connected">✓ Connected</span>
+                )}
                 <div className="social-actions">
-                  <button className="btn-social linkedin" title="View LinkedIn Profile">
+                  <button 
+                    className="btn-social linkedin" 
+                    onClick={() => handleLinkedIn(person)}
+                    title="Copy LinkedIn message"
+                  >
                     <span>🔗</span> LinkedIn
                   </button>
-                  <button className="btn-social github" title="View GitHub Profile">
+                  <button 
+                    className="btn-social github" 
+                    onClick={() => handleGitHub(person)}
+                    title="Search on GitHub"
+                  >
                     <span>💻</span> GitHub
                   </button>
-                  <button className="btn-social connect" title="Connect">
-                    <span>✉️</span> Connect
+                  <button 
+                    className="btn-social connect" 
+                    onClick={() => handleConnect(person)}
+                    disabled={connections.has(person.id)}
+                    title={connections.has(person.id) ? "Already connected" : "Send connection request"}
+                  >
+                    <span>✉️</span> {connections.has(person.id) ? 'Connected' : 'Connect'}
                   </button>
                 </div>
               </div>

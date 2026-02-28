@@ -70,19 +70,34 @@ The app includes:
 - **8 actual sessions** from the DevSparks 2026 agenda
 - Mock AI responses (no AWS credentials needed for demo)
 
-## 🎬 Demo Guide
+## 🎬 Demo Guides
 
-See **[DEMO_GUIDE.md](./DEMO_GUIDE.md)** for:
-- Complete 4-minute demo script
-- Copy-paste demo profile and questions
-- Recording tips and best practices
-- Talking points for presentations
+### Quick Demo (4 minutes)
+**[DEMO_GUIDE.md](./DEMO_GUIDE.md)** - Core features demo
+- Profile setup
+- Dashboard recommendations
+- AI chat assistant
+- Architecture explanation
+
+### Complete Demo (6-8 minutes)
+**[DEMO_COMPLETE_GUIDE.md](./DEMO_COMPLETE_GUIDE.md)** - Full feature showcase
+- All core features
+- Social integration (LinkedIn, GitHub, Connect)
+- MCP and Hooks demonstration
+- Advanced workflows
 
 ### Quick Demo Questions
 
 1. "Who should I connect with if I work on AI infrastructure?"
 2. "Which sessions match my interest in multi-agent systems?"
 3. "Generate a conversation starter for meeting Anannya Roy"
+
+### New Social Features
+
+- **LinkedIn Integration**: Copy personalized connection messages
+- **GitHub Search**: Find profiles and view technical work
+- **Connection Tracking**: Track who you've connected with
+- **Automated Workflows**: Hooks for follow-ups and profile enhancement
 
 ## 🏗️ Architecture
 

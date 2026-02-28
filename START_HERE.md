@@ -27,7 +27,15 @@ Both servers are running:
 
 ---
 
-## 🎬 Ready to Demo? (5 minutes)
+## 🎬 Ready to Demo?
+
+### Quick Demo (4 minutes)
+Follow **DEMO_GUIDE.md** for core features
+
+### Complete Demo (6-8 minutes)
+Follow **DEMO_COMPLETE_GUIDE.md** for all features including MCP, Hooks, and social integration
+
+### Demo Steps (5 minutes)
 
 ### 1. Open the App
 Visit: http://localhost:3000
