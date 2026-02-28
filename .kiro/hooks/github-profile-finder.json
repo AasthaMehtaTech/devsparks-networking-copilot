@@ -1,0 +1,13 @@
+{
+  "name": "Find GitHub Profiles",
+  "version": "1.0.0",
+  "description": "Automatically finds GitHub profiles for recommended speakers and attendees",
+  "when": {
+    "type": "postToolUse",
+    "toolTypes": [".*recommend.*"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "For the people just recommended, search GitHub to find their profiles and show their recent activity, popular repositories, and contribution stats. This helps understand their technical expertise."
+  }
+}

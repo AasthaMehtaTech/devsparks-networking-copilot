@@ -550,3 +550,83 @@ input:focus, button:focus {
     display: none;
   }
 }
+
+
+/* Social action buttons */
+.social-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-social {
+  flex: 1;
+  min-width: 90px;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.btn-social:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-social.linkedin:hover {
+  background: #0077b5;
+  color: white;
+  border-color: #0077b5;
+}
+
+.btn-social.github:hover {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
+.btn-social.connect:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.btn-social span {
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .social-actions {
+    gap: 6px;
+  }
+  
+  .btn-social {
+    min-width: 80px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Connection status badge */
+.connection-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #e0e7ff;
+  color: #667eea;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  margin-top: 8px;
+}
+
+.connection-badge.connected {
+  background: #d1fae5;
+  color: #059669;
+}

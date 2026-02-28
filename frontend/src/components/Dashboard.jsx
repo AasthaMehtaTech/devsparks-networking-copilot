@@ -58,6 +58,17 @@ export default function Dashboard({ profile }) {
                   ))}
                 </div>
                 <p className="match-score">Match Score: {person.score} points</p>
+                <div className="social-actions">
+                  <button className="btn-social linkedin" title="View LinkedIn Profile">
+                    <span>🔗</span> LinkedIn
+                  </button>
+                  <button className="btn-social github" title="View GitHub Profile">
+                    <span>💻</span> GitHub
+                  </button>
+                  <button className="btn-social connect" title="Connect">
+                    <span>✉️</span> Connect
+                  </button>
+                </div>
               </div>
             ))}
           </div>

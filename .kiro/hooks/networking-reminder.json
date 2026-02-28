@@ -1,0 +1,12 @@
+{
+  "name": "Networking Follow-up Reminder",
+  "version": "1.0.0",
+  "description": "Reminds you to follow up with people you've connected with after the event",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review my networking history and suggest follow-up actions for people I've connected with. Generate personalized LinkedIn connection messages or follow-up emails."
+  }
+}

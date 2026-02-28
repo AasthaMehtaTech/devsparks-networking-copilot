@@ -1,0 +1,12 @@
+{
+  "name": "Profile Enhancement Suggestions",
+  "version": "1.0.0",
+  "description": "Suggests improvements to your profile based on DevSparks speakers and attendees",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Analyze the user's profile and suggest skills or interests they should add based on trending topics at DevSparks 2026 and the speakers they want to meet."
+  }
+}

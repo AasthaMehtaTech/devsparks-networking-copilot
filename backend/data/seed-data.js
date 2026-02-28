@@ -353,3 +353,38 @@ export const mockAttendees = [
 
 // Combine speakers and mock attendees for recommendations
 export const allAttendees = [...attendees, ...mockAttendees];
+
+
+// Social profiles for speakers
+export const socialProfiles = {
+  'att_001': {
+    linkedin: 'https://linkedin.com/in/anannya-roy-aws',
+    github: 'https://github.com/anannya-roy',
+    twitter: '@anannyaroy'
+  },
+  'att_002': {
+    linkedin: 'https://linkedin.com/in/sunil-patel-nvidia',
+    github: 'https://github.com/sunil-nvidia',
+    twitter: '@sunilpatel'
+  },
+  'att_003': {
+    linkedin: 'https://linkedin.com/in/mohammed-shaikh-microsoft',
+    github: 'https://github.com/mohammed-shaikh',
+    twitter: '@mohdshaikh'
+  },
+  'att_004': {
+    linkedin: 'https://linkedin.com/in/arsh-goyal',
+    github: 'https://github.com/arshgoyal',
+    twitter: '@arshgoyal'
+  },
+  'att_005': {
+    linkedin: 'https://linkedin.com/in/gaurav-tripathi-partex',
+    github: 'https://github.com/gaurav-partex',
+    twitter: '@gauravtripathi'
+  }
+};
+
+// Helper function to get social profile
+export function getSocialProfile(attendeeId) {
+  return socialProfiles[attendeeId] || null;
+}
