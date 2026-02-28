@@ -1,0 +1,12 @@
+{
+  "name": "devsparks-networking-copilot",
+  "version": "1.0.0",
+  "description": "AI-powered networking copilot for DevSparks 2026",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "keywords": ["agentic-ai", "networking", "aws-bedrock"],
+  "license": "MIT"
+}

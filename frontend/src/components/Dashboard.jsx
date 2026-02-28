@@ -1,0 +1,99 @@
+import { useState, useEffect } from 'react';
+
+export default function Dashboard({ profile }) {
+  const [recommendations, setRecommendations] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (profile?.id) {
+      loadRecommendations();
+    }
+  }, [profile]);
+
+  const loadRecommendations = async () => {
+    setLoading(true);
+    try {
+      const response = await fetch('/api/agent/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: profile.id, profile })
+      });
+      const data = await response.json();
+      setRecommendations(data);
+    } catch (error) {
+      console.error('Failed to load recommendations:', error);
+    }
+    setLoading(false);
+  };
+
+  if (!profile) {
+    return <div className="empty-state">Please set up your profile first</div>;
+  }
+
+  if (loading) {
+    return <div className="loading">Loading recommendations...</div>;
+  }
+
+  return (
+    <div className="dashboard">
+      <h2>Your Networking Dashboard</h2>
+
+      <section className="card">
+        <h3>👥 People You Should Meet</h3>
+        {recommendations?.people?.length > 0 ? (
+          <div className="people-list">
+            {recommendations.people.map(person => (
+              <div key={person.id} className="person-card">
+                <h4>{person.name}</h4>
+                <p className="role">{person.role} at {person.company}</p>
+                <div className="tags">
+                  {person.skills?.slice(0, 3).map(skill => (
+                    <span key={skill} className="tag">{skill}</span>
+                  ))}
+                </div>
+                <p className="match-score">Match: {person.score} points</p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p>No recommendations yet</p>
+        )}
+      </section>
+
+      <section className="card">
+        <h3>📅 Sessions You Should Attend</h3>
+        {recommendations?.sessions?.length > 0 ? (
+          <div className="sessions-list">
+            {recommendations.sessions.map(session => (
+              <div key={session.id} className="session-card">
+                <h4>{session.title}</h4>
+                <p className="speaker">by {session.speaker}</p>
+                <p className="time">⏰ {session.time}</p>
+                <div className="tags">
+                  {session.topics?.map(topic => (
+                    <span key={topic} className="tag">{topic}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p>No session recommendations yet</p>
+        )}
+      </section>
+
+      <section className="card">
+        <h3>🔔 Reminders</h3>
+        {recommendations?.reminders?.length > 0 ? (
+          <ul className="reminders-list">
+            {recommendations.reminders.map(reminder => (
+              <li key={reminder.sessionId}>{reminder.reminder}</li>
+            ))}
+          </ul>
+        ) : (
+          <p>No reminders</p>
+        )}
+      </section>
+    </div>
+  );
+}
