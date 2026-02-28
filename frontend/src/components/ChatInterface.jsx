@@ -44,7 +44,11 @@ export default function ChatInterface({ profile }) {
   };
 
   if (!profile) {
-    return <div className="empty-state">Please set up your profile first</div>;
+    return (
+      <div className="empty-state">
+        <p>Please set up your profile first to start chatting with the AI assistant</p>
+      </div>
+    );
   }
 
   return (

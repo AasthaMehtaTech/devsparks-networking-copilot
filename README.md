@@ -1,27 +1,19 @@
 # 🚀 DevSparks Networking Copilot
 
-An **Agentic AI system** that augments developer networking intelligence at large-scale tech events.
+An **Agentic AI system** that augments developer networking intelligence at tech conferences.
 
-Built for DevSparks 2026 using AWS Bedrock, this copilot helps developers discover relevant people, sessions, and networking opportunities through intelligent recommendations and conversational AI.
+Built for **DevSparks 2026 Pune** using AWS Bedrock, this copilot helps developers discover relevant speakers, sessions, and networking opportunities through intelligent recommendations and conversational AI.
 
-## Architecture
-
-**Cloud-Native Agentic System:**
-- **Frontend**: React + Vite (modern, fast UI)
-- **Backend**: Node.js + Express (API orchestration)
-- **AI Agent Layer**: AWS Bedrock (Claude 3 Sonnet for reasoning)
-- **Memory**: In-memory store (production: DynamoDB)
-
-## Features
+## 🎯 Features
 
 ### 1. Networking Discovery
-- Profile-based recommendations
-- Skill and interest matching
+- Profile-based recommendations for speakers and attendees
+- Skill and interest matching algorithm
 - Session alignment with learning goals
-- Personalized suggestions
+- Personalized networking suggestions
 
 ### 2. AI Networking Assistant
-- Natural language queries
+- Natural language queries powered by AWS Bedrock
 - Intent analysis and reasoning
 - Conversation starter generation
 - Context-aware responses
@@ -36,14 +28,13 @@ Built for DevSparks 2026 using AWS Bedrock, this copilot helps developers discov
 - Recommended people to meet
 - Suggested sessions to attend
 - Networking reminders
-- Real-time updates
+- Match scores and relevance ranking
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Prerequisites
 - Node.js 18+
-- AWS account with Bedrock access
-- AWS credentials configured
+- npm or yarn
 
 ### Installation
 
@@ -51,9 +42,10 @@ Built for DevSparks 2026 using AWS Bedrock, this copilot helps developers discov
 # Install all dependencies
 npm run install:all
 
-# Configure AWS credentials
-cp backend/.env.example backend/.env
-# Edit backend/.env with your AWS credentials
+# Or install individually
+npm install
+cd backend && npm install
+cd ../frontend && npm install
 ```
 
 ### Run Development
@@ -68,45 +60,74 @@ cd frontend
 npm run dev
 ```
 
-Visit `http://localhost:3000`
+Visit **http://localhost:3000**
 
-## AWS Bedrock Setup
+## 📊 Demo Data
 
-1. Enable AWS Bedrock in your region (us-east-1 recommended)
-2. Request access to Claude 3 Sonnet model
-3. Configure credentials in `backend/.env`:
+The app includes:
+- **12 real DevSparks 2026 speakers** (Anannya Roy, Sunil Patel, Mohammed Nawaz Shaikh, etc.)
+- **15 mock attendees** (developers with various backgrounds)
+- **8 actual sessions** from the DevSparks 2026 agenda
+- Mock AI responses (no AWS credentials needed for demo)
 
-```env
-AWS_REGION=us-east-1
-AWS_ACCESS_KEY_ID=your_key
-AWS_SECRET_ACCESS_KEY=your_secret
-```
+## 🎬 Demo Guide
 
-## Usage Flow
+See **[DEMO_GUIDE.md](./DEMO_GUIDE.md)** for:
+- Complete 4-minute demo script
+- Copy-paste demo profile and questions
+- Recording tips and best practices
+- Talking points for presentations
 
-1. **Set up profile**: Add skills, interests, tech stack, learning goals
-2. **View dashboard**: See AI-generated recommendations
-3. **Chat with AI**: Ask natural language questions like:
-   - "Who should I connect with if I work on AI infrastructure?"
-   - "Which session matches my interest in agentic AI?"
-   - "Generate a conversation starter for meeting Sarah Chen"
+### Quick Demo Questions
 
-## Agent Architecture
+1. "Who should I connect with if I work on AI infrastructure?"
+2. "Which sessions match my interest in multi-agent systems?"
+3. "Generate a conversation starter for meeting Anannya Roy"
 
-```
-User Query → Intent Analysis (Bedrock) → Recommendation Engine → Response Formatting → User
-                                              ↓
-                                        Memory Store
-```
+## 🏗️ Architecture
 
-### Key Components
+**Cloud-Native Agentic System:**
+- **Frontend**: React + Vite (modern, fast UI)
+- **Backend**: Node.js + Express (API orchestration)
+- **AI Agent Layer**: AWS Bedrock (Claude 3 Sonnet for reasoning)
+- **Memory**: In-memory store (production: DynamoDB)
+
+### Agent Components
 
 - **BedrockAgent**: LLM reasoning and intent classification
 - **RecommendationEngine**: Scoring and matching algorithm
 - **AgentOrchestrator**: Multi-step workflow coordination
 - **MemoryStore**: Interaction history and context
 
-## Production Deployment
+See **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** for detailed architecture.
+
+## 🔧 Configuration
+
+### Mock Mode (Default)
+The app runs in mock mode by default - no AWS credentials needed!
+
+### AWS Bedrock Mode
+To use real AWS Bedrock:
+
+1. Configure credentials in `backend/.env`:
+```env
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=your_key
+AWS_SECRET_ACCESS_KEY=your_secret
+USE_MOCK=false
+```
+
+2. Enable AWS Bedrock in your region
+3. Request access to Claude 3 Sonnet model
+
+## 📱 Responsive Design
+
+The app is fully responsive and works on:
+- Desktop (1200px+)
+- Tablet (768px - 1199px)
+- Mobile (320px - 767px)
+
+## 🚀 Production Deployment
 
 For production, replace in-memory stores with:
 - **DynamoDB**: User profiles, networking history
@@ -114,22 +135,31 @@ For production, replace in-memory stores with:
 - **API Gateway**: RESTful endpoints
 - **S3 + CloudFront**: Frontend hosting
 
-## Demo Script
+## 🎯 Why This Wins
 
-1. Show profile setup with developer interests
-2. Display AI-generated recommendations
-3. Chat: "Who should I meet if I work on serverless AI?"
-4. Show conversation starter generation
-5. Explain agentic architecture and AWS Bedrock integration
+✅ **Real problem** - Conference networking is genuinely hard  
+✅ **Real data** - Actual DevSparks 2026 speakers and sessions  
+✅ **Agentic AI** - Autonomous reasoning and decision-making  
+✅ **AWS Bedrock** - Production AI service  
+✅ **Multi-agent** - Demonstrates orchestration patterns  
+✅ **Practical** - Generates actionable recommendations  
+✅ **Scalable** - Cloud-native architecture  
+✅ **Polished** - Professional UI with great UX  
 
-## Why This Wins
+## 📚 Documentation
 
-✅ Real-world agentic AI application  
-✅ Multi-step reasoning and orchestration  
-✅ AWS Bedrock integration  
-✅ Production-ready architecture  
-✅ Solves actual conference pain point  
+- **[DEMO_GUIDE.md](./DEMO_GUIDE.md)** - Complete demo guide
+- **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** - Technical architecture
+- **[docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md)** - Presentation script
 
-## License
+## 🤝 Contributing
+
+This is a demo project for DevSparks 2026. Feel free to fork and adapt for your own events!
+
+## 📄 License
 
 MIT
+
+---
+
+Built with ❤️ for DevSparks 2026 Pune • February 28, 2026

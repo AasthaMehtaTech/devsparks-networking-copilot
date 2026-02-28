@@ -27,11 +27,15 @@ export default function Dashboard({ profile }) {
   };
 
   if (!profile) {
-    return <div className="empty-state">Please set up your profile first</div>;
+    return (
+      <div className="empty-state">
+        <p>Please set up your profile first to get personalized recommendations</p>
+      </div>
+    );
   }
 
   if (loading) {
-    return <div className="loading">Loading recommendations...</div>;
+    return <div className="loading">Loading your personalized recommendations</div>;
   }
 
   return (

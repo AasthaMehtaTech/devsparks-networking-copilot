@@ -8,6 +8,7 @@ export default function ProfileSetup({ profile, onSave }) {
     techStack: '',
     learningGoals: ''
   });
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (profile) {
@@ -23,6 +24,7 @@ export default function ProfileSetup({ profile, onSave }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSaving(true);
     
     const profileData = {
       name: formData.name,
@@ -39,12 +41,14 @@ export default function ProfileSetup({ profile, onSave }) {
     });
 
     const saved = await response.json();
+    setSaving(false);
     onSave(saved);
   };
 
   return (
     <div className="profile-setup">
       <h2>Your Profile</h2>
+      <p className="profile-subtitle">Tell us about yourself to get personalized recommendations</p>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label>Name</label>
@@ -96,7 +100,9 @@ export default function ProfileSetup({ profile, onSave }) {
           />
         </div>
 
-        <button type="submit" className="btn-primary">Save Profile</button>
+        <button type="submit" className="btn-primary" disabled={saving}>
+          {saving ? 'Saving...' : profile ? 'Update Profile' : 'Save Profile'}
+        </button>
       </form>
     </div>
   );
